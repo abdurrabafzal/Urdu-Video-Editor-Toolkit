@@ -4,13 +4,13 @@ Turn an Urdu subtitle file into a reviewed SRT, a Roman Urdu draft, YouTube chap
 
 [Roman Urdu guide](Roman-Urdu.md) · [Example captions](lahore.srt) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
 
-[Download the offline editor](https://github.com/abdurrabafzal/Urdu-Video-Editor-Toolkit/raw/refs/heads/main/index.html) · [Download the project ZIP](https://github.com/abdurrabafzal/Urdu-Video-Editor-Toolkit/archive/refs/heads/main.zip)
+[Download the offline editor](https://github.com/abdurrabafzal/Urdu-Video-Editor-Toolkit/releases/latest/download/UrduCut.html) · [Download the project ZIP](https://github.com/abdurrabafzal/Urdu-Video-Editor-Toolkit/archive/refs/heads/main.zip)
 
 ![UrduCut with the Lahore sample, Urdu and Roman Urdu captions, chapter flags and clip controls](preview.png)
 
 ## Start with the Lahore sample
 
-Download this repository as a ZIP, extract it and open **index.html** in a recent browser. You can also download just that file and open it locally. The editor opens with an original 72-second Lahore sample. The Lahore skyline is a sample backdrop. Add a local video to see your footage.
+Download **UrduCut.html** from the release and open it in a recent browser. If you download the source ZIP, extract it and open **index.html** instead. The editor opens with an original 72-second Lahore sample. The Lahore skyline is a sample backdrop. Add a local video to see your footage.
 
 1. Select **Open SRT** or **Paste text**. Use UTF-8 SRT or simple WebVTT. The editor sorts captions, repairs overlapping times, cleans spacing and records changes under **View changes**.
 2. Select a timestamp to seek. Choose **Add video** to compare the words with speech. With the page focused, use Space to play or pause and the left and right arrows to move between captions.
