@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11151c">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>UrduCut · Urdu Video Editor Toolkit</title>
+<style>/* STYLES */</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+<symbol viewBox="0 0 24 24" id="up"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></symbol>
+<symbol viewBox="0 0 24 24" id="down"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol viewBox="0 0 24 24" id="video"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+<symbol viewBox="0 0 24 24" id="cc"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 10a2.4 2.4 0 1 0 0 4m8-4a2.4 2.4 0 1 0 0 4"/></symbol>
+<symbol viewBox="0 0 24 24" id="list"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+<symbol viewBox="0 0 24 24" id="snip"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l12 12M8 16 20 4"/></symbol>
+<symbol viewBox="0 0 24 24" id="pencil"><path d="m4 15 12-12 5 5L9 20l-6 1zM13 6l5 5"/></symbol>
+<symbol viewBox="0 0 24 24" id="clock"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+<symbol viewBox="0 0 24 24" id="play"><path fill="currentColor" d="M6 4v16l13-8z"/></symbol>
+<symbol viewBox="0 0 24 24" id="pause"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+<symbol viewBox="0 0 24 24" id="next"><path d="M18 5v14M5 5v14l10-7z"/></symbol>
+<symbol viewBox="0 0 24 24" id="copy"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol>
+<symbol viewBox="0 0 24 24" id="flag"><path d="M5 21V3h14l-3 5 3 5H5"/></symbol>
+<symbol viewBox="0 0 24 24" id="check"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="close"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol viewBox="0 0 24 24" id="help"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3l-1 1v1m0 3h.01"/></symbol>
+</svg>
+<header><div class="wrap bar">
+  <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#74e6c1"/><path d="M8 16v5m5-10v14m5-18v22m5-17v11m5-8v5" stroke="#122922" stroke-width="2.8" stroke-linecap="round"/></svg>Urdu<span>Cut</span></div>
+  <span class="tagline">Video Editor Toolkit</span>
+  <div class="spacer"></div>
+  <button id="helpBtn" class="ghost square" title="Guide" aria-label="Guide"><svg><use href="#help"/></svg></button>
+  <button id="import"><svg><use href="#up"/></svg>Open SRT</button>
+  <button id="export" class="primary"><svg><use href="#down"/></svg>Export</button>
+</div></header>
+<main class="wrap">
+  <div class="filebar"><div class="filename"><h1 id="name"></h1><span class="badge" id="demo">DEMO</span></div>
+    <div class="meta"><span id="count"></span><span class="dot"></span><span id="total"></span></div>
+    <div class="spacer"></div><button id="paste" class="subtle">Paste text</button><button id="shift" class="subtle"><svg><use href="#clock"/></svg>Shift timing</button>
+  </div>
+  <div class="grid">
+    <div class="left">
+      <section class="panel">
+        <div class="panelhead"><h2>Preview</h2><div class="spacer"></div>
+          <button class="small" id="mediaOpen"><svg><use href="#video"/></svg><span id="videoLabel">Add video</span></button>
+          <button class="small square" id="mediaRemove" hidden title="Remove video" aria-label="Remove video"><svg><use href="#close"/></svg></button>
+        </div>
+        <div class="stage">
+          <div class="scene" id="scene" aria-hidden="true"><!-- ART --></div>
+          <video playsinline preload="metadata" id="player" hidden></video>
+          <span id="posterLabel">SAMPLE BACKDROP</span>
+          <div class="overlay" id="overlay"><bdi id="lineA" dir="auto"></bdi><bdi id="lineB" dir="auto"></bdi></div>
+        </div>
+        <div class="controls">
+          <div class="rail">
+            <div id="segments"></div><div class="progress" id="progress"></div>
+            <input type="range" aria-label="Seek" id="seek" min="0" value="0" step="10">
+          </div>
+          <div class="transport">
+            <button class="square ghost reverse" id="prev" aria-label="Previous caption" title="Previous caption"><svg><use href="#next"/></svg></button>
+            <button class="square primary" id="playBtn" aria-label="Play" title="Play or pause"><svg><use href="#play"/></svg></button>
+            <button class="square ghost" id="nextBtn" aria-label="Next caption" title="Next caption"><svg><use href="#next"/></svg></button>
+            <output id="current" class="mono"></output>
+            <div class="spacer"></div>
+            <select id="language" aria-label="Preview language"><option value="both">Both</option><option value="text">Original</option><option value="roman">Roman Urdu</option></select>
+          </div>
+        </div>
+      </section>
+      <section class="panel audit">
+        <div class="panelhead"><h2>Caption checks</h2><div class="spacer"></div><button class="small ghost" id="log">View changes</button></div>
+        <div class="statline"><span class="ok"><svg><use href="#check"/></svg></span><span id="fixed"></span></div>
+        <div class="statline"><span class="warn" id="warningDot">!</span><span id="reviewCount"></span><div class="spacer"></div><button class="small" id="review">Review</button></div>
+      </section>
+      <div class="private"><span class="dot"></span>Runs on your device. Files stay here.</div>
+    </div>
+    <section class="panel table">
+      <nav id="tabs" aria-label="Editor views">
+        <button data-view="captions" aria-pressed="true"><svg><use href="#cc"/></svg>Captions</button>
+        <button data-view="chapters" aria-pressed="false"><svg><use href="#list"/></svg>Chapters</button>
+        <button data-view="shorts" aria-pressed="false"><svg><use href="#snip"/></svg>Shorts</button>
+      </nav>
+      <div id="filter" class="toolbar"><input id="search" type="search" placeholder="Search Urdu or Roman Urdu" aria-label="Search captions" dir="auto"><button class="small" id="flagged" aria-pressed="false">Needs review</button></div>
+      <div id="chapterTools" class="toolbar" hidden><span>Click a flag in Captions to set a chapter.</span><div class="spacer"></div><button id="copyChapters" class="small"><svg><use href="#copy"/></svg>Copy</button></div>
+      <div id="shortTools" class="toolbar" hidden><label for="cap">Max clip length</label><select id="cap"><option>30</option><option>45</option><option selected>60</option><option>90</option><option>180</option></select><span>sec</span><div class="spacer"></div><button id="cutsCSV" class="small">Save CSV</button></div>
+      <div id="notice" hidden></div>
+      <div id="items" tabindex="0" aria-label="Editable list"></div>
+      <footer id="tableFooter"><span id="shown"></span><span class="spacer"></span><span id="hint"></span></footer>
+    </section>
+  </div>
+</main>
+<input type="file" accept=".srt,.vtt,.txt,.json" id="subtitleFile" hidden>
+<input type="file" accept="video/*,audio/*" id="movie" hidden>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="panelhead"><h2 id="dialogTitle"></h2><div class="spacer"></div><button id="dismiss" class="square ghost" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+  <div id="body"></div><div id="error" role="alert"></div><div class="actions" id="actions"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script>/* LOGIC */</script>
+</body></html>

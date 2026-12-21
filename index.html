@@ -1,0 +1,2437 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 Urdu Video Editor Toolkit contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11151c">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>UrduCut · Urdu Video Editor Toolkit</title>
+<style>:root {
+  color-scheme: dark;
+  --bg: #101319;
+  --card: #191e27;
+  --edge: #303844;
+  --ink: #f3f5f7;
+  --sub: #a7b1bf;
+  --soft: #222935;
+  --mint: #74e6c1;
+  --amber: #ffc286;
+  --mono: ui-monospace, Consolas, 'Liberation Mono', monospace;
+  font:
+    15px/1.45 Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Arial,
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+.wrap {
+  width: min(1440px, 94%);
+  margin: auto;
+}
+header {
+  background: #151921;
+  border-bottom: 1px solid var(--edge);
+}
+.bar,
+.brand,
+.filebar,
+.meta,
+.filename,
+.panelhead,
+.transport,
+.actions,
+.statline,
+.toolbar,
+.private,
+footer,
+.cueHead,
+.line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bar {
+  height: 74px;
+}
+.brand {
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -1px;
+  gap: 0;
+}
+.brand svg {
+  margin-right: 10px;
+}
+.brand span {
+  color: var(--mint);
+}
+.tagline {
+  font-size: 13px;
+  border-left: 1px solid #414855;
+  padding: 3px 0 3px 16px;
+  margin-left: 6px;
+  color: var(--sub);
+}
+.spacer {
+  flex: 1;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  border: 1px solid #394352;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--soft);
+  border-radius: 9px;
+  min-height: 39px;
+  padding: 8px 15px;
+  white-space: nowrap;
+}
+button:hover,
+select:hover {
+  background: #2c3643;
+}
+button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+svg.icons {
+  position: absolute;
+  height: 0;
+  width: 0;
+}
+button svg,
+.statline svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  flex-shrink: 0;
+}
+.primary,
+.primary:hover {
+  background: var(--mint);
+  color: #0a3026;
+  border-color: transparent;
+}
+.primary:hover {
+  filter: brightness(1.08);
+}
+.ghost,
+.subtle {
+  background: transparent;
+  border-color: transparent;
+  color: var(--sub);
+}
+.subtle {
+  font-size: 13px;
+  padding: 5px 8px;
+}
+.ghost:hover,
+.subtle:hover {
+  color: var(--ink);
+}
+.square {
+  width: 38px;
+  padding: 0;
+}
+.small,
+select {
+  font-size: 13px;
+  padding: 5px 10px;
+  min-height: 33px;
+}
+.small.square {
+  width: 32px;
+  padding: 0;
+}
+.small svg {
+  width: 16px;
+  height: 16px;
+}
+.filebar {
+  padding: 23px 0 20px;
+  gap: 14px;
+}
+.filename {
+  min-width: 0;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  letter-spacing: -0.65px;
+  font-size: 22px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+h2 {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.2px;
+}
+h3 {
+  font-size: 14px;
+}
+.badge {
+  background: #293f3c;
+  color: var(--mint);
+  letter-spacing: 1.3px;
+  font: 650 10px/1.6 Arial;
+  padding: 3px 7px;
+  border-radius: 5px;
+}
+.meta,
+.private,
+footer,
+.toolbar,
+.dim {
+  font-size: 13px;
+  color: var(--sub);
+}
+.meta {
+  white-space: nowrap;
+}
+.dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 100%;
+  background: #637184;
+  display: inline-block;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 22px;
+  align-items: start;
+  padding-bottom: 30px;
+}
+.panel,
+dialog {
+  border: 1px solid var(--edge);
+  border-radius: 17px;
+  background: var(--card);
+  overflow: hidden;
+}
+.panelhead {
+  padding: 14px 18px;
+  min-height: 58px;
+}
+.stage {
+  margin: 0 17px;
+  background: #090a0e;
+  aspect-ratio: 16/9;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+}
+.stage video,
+.scene,
+.scene svg,
+.stage:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.stage:after {
+  content: '';
+  background: linear-gradient(transparent 45%, #080915a8);
+  pointer-events: none;
+}
+#posterLabel {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #15162577;
+  padding: 5px 8px;
+  font: 600 9px/1.3 Arial;
+  letter-spacing: 1.4px;
+  border-radius: 4px;
+  color: #fff;
+}
+.overlay {
+  position: absolute;
+  bottom: 8%;
+  left: 4%;
+  right: 4%;
+  text-align: center;
+  color: white;
+  text-shadow: 0 2px 5px #111;
+  z-index: 1;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  max-height: 83%;
+  overflow: auto;
+}
+.overlay bdi {
+  display: block;
+  margin: 0 auto;
+  font:
+    600 clamp(15px, 4.7cqw, 35px)/1.35 Arial,
+    'Noto Naskh Arabic',
+    sans-serif;
+}
+.overlay #lineB {
+  font:
+    500 clamp(12px, 3.3cqw, 23px)/1.32 Arial,
+    sans-serif;
+  margin-top: 5px;
+  color: #fff4dd;
+}
+.controls {
+  padding: 14px 18px 17px;
+}
+.rail {
+  position: relative;
+  margin: 0 5px 12px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+}
+.rail:before {
+  content: '';
+  position: absolute;
+  background: #394253;
+  height: 4px;
+  inset: 11px 0 auto;
+  border-radius: 4px;
+}
+#segments {
+  position: absolute;
+  inset: 5px 0;
+  overflow: hidden;
+}
+#segments span {
+  position: absolute;
+  height: 100%;
+  background: #505e71;
+  border-radius: 2px;
+  box-shadow: inset -2px 0 var(--card);
+}
+.progress {
+  position: absolute;
+  height: 16px;
+  background: #74e6c15e;
+  pointer-events: none;
+  border-right: 2px solid var(--mint);
+}
+#seek {
+  position: absolute;
+  cursor: pointer;
+  width: calc(100% + 14px);
+  margin: 0 -7px;
+  padding: 0;
+  top: 1px;
+  height: 24px;
+  background: transparent;
+  border: 0;
+  appearance: none;
+  accent-color: var(--mint);
+}
+#seek::-webkit-slider-thumb {
+  width: 13px;
+  height: 22px;
+  border-radius: 4px;
+  appearance: none;
+  background: var(--mint);
+}
+#seek::-moz-range-thumb {
+  width: 13px;
+  height: 22px;
+  border-radius: 4px;
+  border: none;
+  background: var(--mint);
+}
+.transport {
+  gap: 6px;
+}
+.reverse svg {
+  transform: rotate(180deg);
+}
+.transport button {
+  border-radius: 50%;
+}
+.mono,
+time {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+#current {
+  color: var(--sub);
+  margin-left: 4px;
+  font-size: 13px;
+}
+.audit {
+  margin-top: 16px;
+  padding: 0 18px 12px;
+}
+.audit .panelhead {
+  padding: 10px 0 6px;
+  min-height: 52px;
+}
+.audit .panelhead button {
+  padding-right: 2px;
+  color: var(--mint);
+}
+.statline {
+  font-size: 14px;
+  color: #dbe0e8;
+  min-height: 38px;
+}
+.ok,
+.warn {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.ok {
+  color: var(--mint);
+  background: #233e3c;
+}
+.ok svg {
+  width: 14px;
+}
+.warn {
+  background: #493932;
+  color: var(--amber);
+}
+.private {
+  justify-content: center;
+  margin-top: 16px;
+  font-size: 12px;
+}
+.private .dot {
+  background: var(--mint);
+  width: 6px;
+  height: 6px;
+}
+.table {
+  display: flex;
+  flex-direction: column;
+  height: clamp(570px, calc(100dvh - 182px), 935px);
+  min-width: 0;
+}
+nav {
+  display: flex;
+  border-bottom: 1px solid var(--edge);
+  gap: 18px;
+  padding: 0 18px;
+}
+nav button {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--sub);
+  height: 58px;
+}
+nav button[aria-pressed='true'] {
+  color: var(--mint);
+  border-color: var(--mint);
+}
+.toolbar {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--edge);
+  min-height: 64px;
+}
+input:not([type='range']),
+textarea {
+  background: #11161e;
+  border: 1px solid #374150;
+  padding: 9px 12px;
+  border-radius: 8px;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.55;
+}
+textarea {
+  resize: vertical;
+}
+input::placeholder {
+  color: #8793a4;
+}
+#filter input {
+  padding: 7px 12px;
+  flex: 1;
+}
+#flagged[aria-pressed='true'] {
+  color: var(--amber);
+  background: #48382d;
+  border-color: #8c623f;
+}
+#items {
+  overflow: auto;
+  flex: 1;
+  scrollbar-width: thin;
+  scrollbar-color: #414d5d var(--card);
+}
+.item {
+  padding: 14px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  border-left: 3px solid transparent;
+  border-bottom: 1px solid #2c3440;
+}
+.item.active {
+  background: #1b3233;
+  border-left-color: var(--mint);
+}
+.item:hover {
+  background: #232c38;
+}
+.item.active:hover {
+  background: #203a3a;
+}
+.idx {
+  min-width: 21px;
+  text-align: right;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #93a0ae;
+}
+.content {
+  min-width: 0;
+  flex: 1;
+}
+.cueHead {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.time {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 500;
+  border: 0;
+  padding: 3px 0;
+  min-height: 23px;
+  color: #b5c4da;
+  background: transparent;
+}
+.time:hover {
+  color: var(--mint);
+  text-decoration: underline;
+  background: transparent;
+}
+.active .time {
+  color: var(--mint);
+}
+.source,
+.roman {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  padding: 3px 0 0;
+}
+.source {
+  font-size: 16px;
+  font-weight: 550;
+  line-height: 1.5;
+}
+.source:dir(rtl),
+.source[dir='rtl'] {
+  font:
+    500 21px/1.6 'Noto Naskh Arabic',
+    'Noto Sans Arabic',
+    Arial,
+    sans-serif;
+}
+.roman {
+  font-size: 14px;
+  color: #b8c5d4;
+}
+.quick {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.chosen,
+.chosen:hover {
+  color: var(--mint);
+}
+.chosen svg {
+  fill: #74e6c122;
+}
+.question {
+  font-size: 11px;
+  color: var(--amber);
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #4a3730;
+}
+.line {
+  margin-top: 8px;
+}
+.line input {
+  flex: 1;
+}
+.line strong {
+  font-weight: 600;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.empty {
+  color: var(--sub);
+  padding: 24px;
+  text-align: center;
+}
+footer {
+  border-top: 1px solid var(--edge);
+  padding: 13px 18px;
+  font-size: 12px;
+}
+#notice {
+  padding: 10px 18px;
+  color: var(--amber);
+  font-size: 13px;
+  background: #3a2e2a;
+  max-height: 100px;
+  overflow: auto;
+}
+dialog {
+  width: min(520px, 94vw);
+  padding: 0;
+  color: var(--ink);
+  max-height: 90dvh;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #060a11c9;
+  backdrop-filter: blur(4px);
+}
+dialog .panelhead {
+  border-bottom: 1px solid var(--edge);
+  padding: 12px 20px;
+}
+dialog h2 {
+  font-size: 18px;
+}
+#body {
+  padding: 17px 20px 0;
+  display: grid;
+  gap: 13px;
+  font-size: 14px;
+}
+#body p,
+#body li {
+  color: #c3cbd6;
+}
+#body ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.actions {
+  padding: 18px 20px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.actions:empty {
+  padding: 9px;
+}
+#error:not(:empty) {
+  margin: 10px 20px 0;
+  color: var(--amber);
+  font-size: 14px;
+}
+#body label {
+  display: block;
+  font-size: 13px;
+  color: #c6d1df;
+}
+#body label input,
+#body label textarea {
+  margin-top: 4px;
+  color: var(--ink);
+}
+#body .two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+#body .two > * {
+  min-width: 0;
+}
+.download {
+  justify-content: flex-start;
+  white-space: normal;
+  text-align: left;
+}
+#body .download small {
+  margin-left: auto;
+  color: var(--sub);
+}
+#body .check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#body input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--mint);
+  margin: 0;
+}
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  background: #c5fae9;
+  color: #103833;
+  box-shadow: 0 8px 22px #0005;
+  padding: 10px 17px;
+  border-radius: 9px;
+  z-index: 2;
+  max-width: 92vw;
+  width: max-content;
+  font-size: 14px;
+}
+@media (max-width: 990px) {
+  .wrap {
+    width: 95%;
+  }
+  .grid {
+    gap: 13px;
+  }
+  .tagline {
+    display: none;
+  }
+  .transport {
+    gap: 3px;
+  }
+  .transport .square {
+    width: 30px;
+    min-height: 30px;
+  }
+  .table {
+    height: clamp(545px, calc(100dvh - 170px), 745px);
+  }
+  nav {
+    gap: 7px;
+  }
+  .item {
+    gap: 7px;
+    padding: 12px 9px;
+  }
+  .idx {
+    display: none;
+  }
+  .filebar {
+    gap: 8px;
+  }
+  .statline {
+    font-size: 13px;
+  }
+  .controls {
+    padding: 10px;
+  }
+  .audit {
+    padding: 0 12px 12px;
+  }
+  #current {
+    font-size: 12px;
+  }
+  #language {
+    max-width: 108px;
+  }
+  .panelhead {
+    padding: 10px 12px;
+  }
+  .stage {
+    margin: 0 10px;
+  }
+  .toolbar {
+    padding: 10px 12px;
+    gap: 7px;
+  }
+}
+@media (max-width: 780px) {
+  .wrap {
+    width: min(94%, 620px);
+  }
+  .grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .bar {
+    height: 64px;
+    gap: 6px;
+  }
+  .bar button {
+    font-size: 13px;
+    padding: 7px 10px;
+    gap: 5px;
+    min-height: 37px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .brand svg {
+    width: 30px;
+    height: 30px;
+    margin-right: 7px;
+  }
+  .bar .square {
+    width: 30px;
+    padding: 0;
+  }
+  .filebar {
+    flex-wrap: wrap;
+    padding: 14px 0 10px;
+    gap: 6px;
+  }
+  .filename {
+    width: 100%;
+  }
+  h1 {
+    font-size: 19px;
+  }
+  .meta {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .subtle {
+    font-size: 12px;
+    padding: 3px 4px;
+    min-height: 32px;
+  }
+  .table {
+    height: 640px;
+    max-height: 86dvh;
+  }
+  .private {
+    display: none;
+  }
+  .audit {
+    margin-top: 10px;
+  }
+  .audit .panelhead {
+    min-height: 39px;
+    padding: 6px 0 2px;
+  }
+  .statline {
+    min-height: 30px;
+  }
+  .controls {
+    padding: 10px 12px;
+  }
+  .rail {
+    margin-bottom: 7px;
+  }
+  nav {
+    padding: 0 8px;
+  }
+  nav button {
+    padding: 9px 4px;
+    gap: 5px;
+    height: 50px;
+    font-size: 13px;
+  }
+  .toolbar {
+    font-size: 12px;
+  }
+  .panel {
+    border-radius: 13px;
+  }
+  #tableFooter {
+    font-size: 11px;
+    padding: 12px;
+  }
+  .quick {
+    gap: 0;
+  }
+  #search {
+    width: 140px;
+  }
+  #posterLabel {
+    font-size: 8px;
+    top: 9px;
+    left: 9px;
+  }
+  .quick .small {
+    padding: 4px 6px;
+  }
+  .item {
+    padding: 11px 10px;
+  }
+}
+@media (max-width: 430px) {
+  #import svg,
+  #shift svg {
+    display: none;
+  }
+  .bar button {
+    padding: 6px 8px;
+  }
+  .meta {
+    font-size: 11px;
+  }
+  .transport {
+    gap: 1px;
+  }
+  #language {
+    font-size: 12px;
+    max-width: 92px;
+    padding: 4px;
+  }
+  .small {
+    font-size: 12px;
+  }
+  #current {
+    font-size: 11px;
+  }
+  .cueHead {
+    gap: 2px;
+  }
+  .time {
+    font-size: 11px;
+  }
+  .item {
+    gap: 5px;
+  }
+  .quick .small.square {
+    width: 28px;
+  }
+  .source[dir='rtl'] {
+    font-size: 20px;
+  }
+  .actions button {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+}
+@media (max-width: 355px) {
+  .brand {
+    font-size: 17px;
+  }
+  .brand svg {
+    width: 24px;
+  }
+  .bar button {
+    font-size: 12px;
+    padding: 5px 6px;
+  }
+  #export svg,
+  nav button svg,
+  #hint {
+    display: none;
+  }
+  .meta {
+    gap: 4px;
+  }
+  .toolbar {
+    padding: 8px;
+  }
+  .time {
+    font-size: 10px;
+  }
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+<symbol viewBox="0 0 24 24" id="up"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></symbol>
+<symbol viewBox="0 0 24 24" id="down"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol viewBox="0 0 24 24" id="video"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+<symbol viewBox="0 0 24 24" id="cc"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 10a2.4 2.4 0 1 0 0 4m8-4a2.4 2.4 0 1 0 0 4"/></symbol>
+<symbol viewBox="0 0 24 24" id="list"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+<symbol viewBox="0 0 24 24" id="snip"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l12 12M8 16 20 4"/></symbol>
+<symbol viewBox="0 0 24 24" id="pencil"><path d="m4 15 12-12 5 5L9 20l-6 1zM13 6l5 5"/></symbol>
+<symbol viewBox="0 0 24 24" id="clock"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+<symbol viewBox="0 0 24 24" id="play"><path fill="currentColor" d="M6 4v16l13-8z"/></symbol>
+<symbol viewBox="0 0 24 24" id="pause"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+<symbol viewBox="0 0 24 24" id="next"><path d="M18 5v14M5 5v14l10-7z"/></symbol>
+<symbol viewBox="0 0 24 24" id="copy"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol>
+<symbol viewBox="0 0 24 24" id="flag"><path d="M5 21V3h14l-3 5 3 5H5"/></symbol>
+<symbol viewBox="0 0 24 24" id="check"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="close"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol viewBox="0 0 24 24" id="help"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3l-1 1v1m0 3h.01"/></symbol>
+</svg>
+<header><div class="wrap bar">
+  <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#74e6c1"/><path d="M8 16v5m5-10v14m5-18v22m5-17v11m5-8v5" stroke="#122922" stroke-width="2.8" stroke-linecap="round"/></svg>Urdu<span>Cut</span></div>
+  <span class="tagline">Video Editor Toolkit</span>
+  <div class="spacer"></div>
+  <button id="helpBtn" class="ghost square" title="Guide" aria-label="Guide"><svg><use href="#help"/></svg></button>
+  <button id="import"><svg><use href="#up"/></svg>Open SRT</button>
+  <button id="export" class="primary"><svg><use href="#down"/></svg>Export</button>
+</div></header>
+<main class="wrap">
+  <div class="filebar"><div class="filename"><h1 id="name"></h1><span class="badge" id="demo">DEMO</span></div>
+    <div class="meta"><span id="count"></span><span class="dot"></span><span id="total"></span></div>
+    <div class="spacer"></div><button id="paste" class="subtle">Paste text</button><button id="shift" class="subtle"><svg><use href="#clock"/></svg>Shift timing</button>
+  </div>
+  <div class="grid">
+    <div class="left">
+      <section class="panel">
+        <div class="panelhead"><h2>Preview</h2><div class="spacer"></div>
+          <button class="small" id="mediaOpen"><svg><use href="#video"/></svg><span id="videoLabel">Add video</span></button>
+          <button class="small square" id="mediaRemove" hidden title="Remove video" aria-label="Remove video"><svg><use href="#close"/></svg></button>
+        </div>
+        <div class="stage">
+          <div class="scene" id="scene" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#514d80"/><stop offset=".35" stop-color="#c27480"/><stop offset=".67" stop-color="#ffa978"/><stop offset="1" stop-color="#ffe0a6"/></linearGradient>
+  <linearGradient id="haze" x2="0" y2="1"><stop stop-color="#ef9980"/><stop offset="1" stop-color="#6e4356"/></linearGradient>
+  <g id="tower"><path d="M-16 0h32l-5-184h-22zM-20-180h40v-7h-40zM-17-217q-1-10 10-16l7-6 7 6q11 6 10 16zM-1-238h2v-20h-2zM-18-112h36v7h-36zM-18-54h36v6h-36z"/><path d="M-12-185v-33M0-185v-33M12-185v-33" stroke="currentColor" stroke-width="4"/></g>
+  <g id="dome"><path d="M-52-1v-9c-18-52 35-58 52-82 17 24 70 30 52 82v9zM-2-88h4v-20h-4z"/><circle cy="-106" r="3.5"/></g>
+  <g id="bird" fill="none" stroke="#432b48" stroke-linecap="round" stroke-width="2.5"><path d="M-13 0Q-6-1 0 5Q5-3 13-4"/></g>
+  <pattern id="windows" width="29" height="40" patternUnits="userSpaceOnUse"><path fill="#f9af78" opacity=".48" d="M6 39V19Q6 13 14 9Q22 13 22 19V39Z"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0H800V450H0Z"/>
+<circle cx="548" cy="189" r="94" fill="#ffbe85" opacity=".21"/><circle cx="548" cy="189" r="67" fill="#ffe0a2"/>
+<g fill="#ffdeb6" opacity=".23"><path d="M0 94q120-14 233 4H0zM232 175q92-15 214 5H122zM555 128q90-14 245-8v10zM405 233q175-13 395-3v8z"/></g>
+<g><use href="#bird" x="374" y="100"/><use href="#bird" transform="translate(423 112) scale(.67)"/><use href="#bird" transform="translate(403 75) scale(.5)"/><use href="#bird" transform="translate(320 113) scale(.6)"/></g>
+<path fill="url(#haze)" d="M0 278L50 258 90 269 148 240 190 252 277 229 345 257 458 243 532 262 660 232 742 246 800 226V450H0Z"/>
+<g fill="#975a65" color="#975a65"><use href="#tower" transform="translate(650 307) scale(.68)"/><use href="#tower" transform="translate(739 300) scale(.49)"/>
+<path d="M0 306v-40h110v-12h20v16h313v-7h49v-12h38v25h58v-9h29v-21h45v-8h38v17h20v-17h46v-23h34v140H0z"/></g>
+<g fill="#492f4b" color="#492f4b"><use href="#tower" transform="translate(96 329) scale(1.06)"/><use href="#tower" transform="translate(453 328) scale(.76)"/>
+<use href="#dome" transform="translate(265 236) scale(1.09)"/><use href="#dome" transform="translate(164 252) scale(.66)"/><use href="#dome" transform="translate(366 252) scale(.66)"/>
+<path d="M42 344v-67h85v-28h78v-19h121v19h80v28h118v97z"/><path fill="url(#windows)" d="M130 264h275v56H130z"/></g>
+<path fill="#2b243e" d="M0 299h51v26h70v-11h40v20h267v-20h100v-17h62v20h56v-33h77v13h77v153H0z"/>
+<path fill="#171a30" d="M0 278l75 1v82h135v-11h202v7h196v-33h86v-50h54v-38h52v214H0Z"/>
+</svg>
+</div>
+          <video playsinline preload="metadata" id="player" hidden></video>
+          <span id="posterLabel">SAMPLE BACKDROP</span>
+          <div class="overlay" id="overlay"><bdi id="lineA" dir="auto"></bdi><bdi id="lineB" dir="auto"></bdi></div>
+        </div>
+        <div class="controls">
+          <div class="rail">
+            <div id="segments"></div><div class="progress" id="progress"></div>
+            <input type="range" aria-label="Seek" id="seek" min="0" value="0" step="10">
+          </div>
+          <div class="transport">
+            <button class="square ghost reverse" id="prev" aria-label="Previous caption" title="Previous caption"><svg><use href="#next"/></svg></button>
+            <button class="square primary" id="playBtn" aria-label="Play" title="Play or pause"><svg><use href="#play"/></svg></button>
+            <button class="square ghost" id="nextBtn" aria-label="Next caption" title="Next caption"><svg><use href="#next"/></svg></button>
+            <output id="current" class="mono"></output>
+            <div class="spacer"></div>
+            <select id="language" aria-label="Preview language"><option value="both">Both</option><option value="text">Original</option><option value="roman">Roman Urdu</option></select>
+          </div>
+        </div>
+      </section>
+      <section class="panel audit">
+        <div class="panelhead"><h2>Caption checks</h2><div class="spacer"></div><button class="small ghost" id="log">View changes</button></div>
+        <div class="statline"><span class="ok"><svg><use href="#check"/></svg></span><span id="fixed"></span></div>
+        <div class="statline"><span class="warn" id="warningDot">!</span><span id="reviewCount"></span><div class="spacer"></div><button class="small" id="review">Review</button></div>
+      </section>
+      <div class="private"><span class="dot"></span>Runs on your device. Files stay here.</div>
+    </div>
+    <section class="panel table">
+      <nav id="tabs" aria-label="Editor views">
+        <button data-view="captions" aria-pressed="true"><svg><use href="#cc"/></svg>Captions</button>
+        <button data-view="chapters" aria-pressed="false"><svg><use href="#list"/></svg>Chapters</button>
+        <button data-view="shorts" aria-pressed="false"><svg><use href="#snip"/></svg>Shorts</button>
+      </nav>
+      <div id="filter" class="toolbar"><input id="search" type="search" placeholder="Search Urdu or Roman Urdu" aria-label="Search captions" dir="auto"><button class="small" id="flagged" aria-pressed="false">Needs review</button></div>
+      <div id="chapterTools" class="toolbar" hidden><span>Click a flag in Captions to set a chapter.</span><div class="spacer"></div><button id="copyChapters" class="small"><svg><use href="#copy"/></svg>Copy</button></div>
+      <div id="shortTools" class="toolbar" hidden><label for="cap">Max clip length</label><select id="cap"><option>30</option><option>45</option><option selected>60</option><option>90</option><option>180</option></select><span>sec</span><div class="spacer"></div><button id="cutsCSV" class="small">Save CSV</button></div>
+      <div id="notice" hidden></div>
+      <div id="items" tabindex="0" aria-label="Editable list"></div>
+      <footer id="tableFooter"><span id="shown"></span><span class="spacer"></span><span id="hint"></span></footer>
+    </section>
+  </div>
+</main>
+<input type="file" accept=".srt,.vtt,.txt,.json" id="subtitleFile" hidden>
+<input type="file" accept="video/*,audio/*" id="movie" hidden>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="panelhead"><h2 id="dialogTitle"></h2><div class="spacer"></div><button id="dismiss" class="square ghost" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+  <div id="body"></div><div id="error" role="alert"></div><div class="actions" id="actions"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script>const DEMO = "1\n00:00:00,000 --> 00:00:05,500\n# LAHORE AT DAWN\n\n2\n00:00:05,000 --> 00:00:10,100\nالسلام علیکم دوستو، آج ہم لاہور میں ہیں۔\n\n3\n00:00:10,500 --> 00:00:15,600\nصبح کی روشنی میں پرانا شہر دیکھیں۔\n\n4\n00:00:16,000 --> 00:00:20,200\nاب  ہم بازار کی طرف چلتے ہیں۔\n\n5\n00:00:21,000 --> 00:00:24,000\n# CHAI BREAK\n\n6\n00:00:24,000 --> 00:00:30,250\nچائے کی خوشبو آ رہی ہے۔\n\n7\n00:00:31,000 --> 00:00:37,400\nایک کپ گرم چائے اور تازہ سموسے۔\n\n8\n00:00:39,500 --> 00:00:43,000\nلاہوری ناشتہ تیار ہے۔\n\n9\n00:00:44,000 --> 00:00:48,300\n# OLD CITY WALK\n\n10\n00:00:48,500 --> 00:00:54,800\nیہ گلی سیدھی مسجد تک جاتی ہے۔\n\n11\n00:00:55,000 --> 00:01:00,500\nاوپر دیکھیں، کیا خوبصورت منظر ہے!\n\n12\n00:01:01,000 --> 00:01:06,500\nآپ کو لاہور کی سیر کیسی لگی؟\n\n13\n00:01:07,000 --> 00:01:12,000\nپھر ملتے ہیں۔ اللہ حافظ!\n";
+/* Small, editable Urdu to Roman Urdu dictionary for video captions.
+   Spelling is conversational. Unknown words are marked for human review. */
+const Roman = (() => {
+  'use strict';
+  const words = new Map();
+  const vocabulary = [
+    'میں=main ہم=hum تم=tum آپ=aap وہ=woh یہ=yeh اس=is ان=in اِس=is اسے=usay انہیں=unhein',
+    'میرا=mera میری=meri میرے=mere تیرا=tera تیری=teri تیرے=tere اپنا=apna اپنی=apni اپنے=apne',
+    'ہمارا=hamara ہماری=hamari ہمارے=hamare تمہارا=tumhara تمہاری=tumhari تمہارے=tumhare',
+    'مجھے=mujhe مجھ=mujh تجھے=tujhe تمہیں=tumhein ہمیں=hamein سب=sab کوئی=koi کچھ=kuch',
+    'کا=ka کی=ki کے=ke کو=ko سے=se تک=tak پر=par پہ=pe لیے=liye لئے=liye',
+    'اور=aur یا=ya نہ=na نا=na نہیں=nahi ہاں=haan جی=ji لیکن=lekin مگر=magar بس=bas بھی=bhi',
+    'تو=to ہی=hi اب=ab ابھی=abhi پھر=phir جب=jab تب=tab کہ=ke اگر=agar کیونکہ=kyunke',
+    'ہر=har اسی=isi ایسے=aise ایسی=aisi ایسا=aisa ویسے=waise بالکل=bilkul',
+    'کیا=kya کیوں=kyun کیسے=kaise کیسا=kaisa کیسی=kaisi کہاں=kahan کدھر=kidhar کون=kaun',
+    'کب=kab کتنا=kitna کتنی=kitni کتنے=kitne کس=kis جس=jis جو=jo جیسے=jaise کسے=kise',
+    'ہے=hai ہیں=hain ہوں=hoon ہو=ho تھا=tha تھی=thi تھے=thay ہونا=hona ہوتی=hoti ہوتا=hota',
+    'ہوتے=hote ہوئے=hue ہوا=hua ہوئی=hui ہوگا=hoga ہوگی=hogi ہوںگے=honge گا=ga گی=gi گے=ge',
+    'نے=ne کر=kar کرنی=karni کرنا=karna کرتے=karte کرتا=karta کرتی=karti کریں=karein کرو=karo',
+    'کرنے=karne کیجیے=kijiye کیاہے=kyahai رہا=raha رہی=rahi رہے=rahe رک=ruk رکے=ruke',
+    'دیا=diya دی=di دو=do دے=de دیں=dein دینا=dena لیا=liya لیں=lein لو=lo لے=le لینا=lena',
+    'لگ=lag لگی=lagi لگا=laga لگے=lage لگتا=lagta لگتی=lagti لگانے=lagane چاہیے=chahiye',
+    'جانا=jana جاتا=jata جاتے=jate جاتی=jati جانے=jane جا=ja جاؤ=jao جائیں=jayein جائے=jaye',
+    'گیا=gaya گئی=gayi گئے=gaye آ=aa آئے=aaye آئی=aayi آیا=aaya آؤ=aao آتے=aate آتی=aati',
+    'آئیں=aayein آنے=aane آنا=aana چل=chal چلو=chalo چلیں=chalein چلتے=chalte چلتا=chalta',
+    'دیکھ=dekh دیکھیں=dekhein دیکھو=dekho دیکھا=dekha دیکھنے=dekhne دیکھتے=dekhte دیکھنا=dekhna',
+    'دکھائیں=dikhayein دکھاتا=dikhata دکھاتے=dikhate نظر=nazar سامنے=samne آواز=awaaz سن=sun',
+    'سنیں=sunein بتائیں=batayein بتاؤ=batao بتانا=batana بنا=bana بن=ban بنے=bane بنانے=banane',
+    'بنائیں=banayein بناتے=banate بنتی=banti بنانا=banana رکھ=rakh رکھیں=rakhein رکھا=rakha',
+    'مل=mil ملا=mila ملتے=milte ملتی=milti ملے=mile ملیں=milein چاہتے=chahte چاہتا=chahta',
+    'سکتے=sakte سکتا=sakta سکتی=sakti چکے=chuke چکا=chuka چکی=chuki ساتھ=saath صرف=sirf',
+    'یہاں=yahan وہاں=wahan ادھر=idhar اندر=andar باہر=bahar اوپر=upar نیچے=neeche پیچھے=peechhe',
+    'آج=aaj کل=kal پرسوں=parson ہمیشہ=hamesha پہلے=pehle بعد=baad وقت=waqt دن=din صبح=subah',
+    'دوپہر=dopahar شام=shaam رات=raat بجے=baje آدھی=aadhi گھنٹے=ghante منٹ=minute سیکنڈ=second',
+    'ایک=aik تین=teen چار=chaar پانچ=paanch چھ=chhe سات=saat آٹھ=aath نو=nau دس=das',
+    'گیارہ=gyarah بارہ=barah بیس=bees تیس=tees سو=sau ہزار=hazaar لاکھ=lakh روپے=rupay',
+    'پہلا=pehla پہلی=pehli دوسرا=doosra دوسری=doosri تیسرا=teesra آخری=aakhri دفعہ=dafa بار=baar',
+    'بہت=bohat زیادہ=zyada کم=kam اتنا=itna اتنی=itni اچھا=achha اچھی=achhi اچھے=achhe',
+    'بہترین=behtareen خوبصورت=khoobsurat زبردست=zabardast خاص=khaas مزیدار=mazedaar',
+    'چھوٹا=chhota چھوٹی=chhoti بڑا=bara بڑی=bari بڑے=bare نیا=naya نئی=nayi نئے=naye',
+    'پاکستان=Pakistan پاکستانی=Pakistani لاہور=Lahore کراچی=Karachi اسلام=Islam آباد=Abad پنجاب=Punjab',
+    'لاہوری=Lahori بحریہ=Bahria ٹاؤن=Town فوڈ=Food سٹریٹ=Street اسٹریٹ=Street شہر=shehar',
+    'پرانا=purana پرانی=purani پرانے=purane گلی=gali گلیوں=galiyon بازار=bazaar مسجد=masjid',
+    'بادشاہی=Badshahi قلعہ=qila مینار=Minar دروازہ=darwaza سڑک=sarak گھر=ghar راستہ=rasta',
+    'راستے=raste سفر=safar گاڑی=gaari جگہ=jagah طرف=taraf پہنچ=pahunch پہنچے=pahunche',
+    'کھانا=khana کھانے=khane کھا=kha کھاتے=khate کھایا=khaya پک=pak پکا=paka پکانے=pakane',
+    'چائے=chai کافی=coffee کپ=cup پانی=pani دودھ=doodh پینے=peene گرم=garam ٹھنڈی=thandi',
+    'کڑاہی=karahi چکن=chicken مرغی=murghi بریانی=biryani سموسے=samosay سموسہ=samosa',
+    'فرائز=fries روٹی=roti نان=naan ناشتہ=nashta ناشتے=nashte ذائقہ=zaiqa لسی=lassi',
+    'خوشبو=khushboo تازہ=taaza آلو=aaloo مصالحہ=masala نمک=namak مرچ=mirch مزہ=maza',
+    'موسم=mausam سردی=sardi سرد=sard گرمی=garmi بارش=baarish دھوپ=dhoop سورج=sooraj',
+    'روشنی=roshni روشنیاں=roshniyan رنگ=rang منظر=manzar دل=dil پسند=pasand لوگ=log لوگوں=logon',
+    'دوست=dost دوستو=dosto دوستوں=doston بھائی=bhai بہن=behen یار=yaar صاحب=sahib نام=naam',
+    'السلام=Assalam علیکم=Alaikum وعلیکم=Waalaikum سلام=Salaam اللہ=Allah حافظ=Hafiz خدا=Khuda',
+    'شکریہ=shukriya خوش=khush آمدید=aamdeed ٹھیک=theek حال=haal امید=umeed دوبارہ=dobara',
+    'بات=baat باتیں=baatein باتوں=baaton سوال=sawaal جواب=jawaab مسئلہ=masla حل=hal',
+    'زندگی=zindagi دنیا=duniya کام=kaam خبر=khabar کہانی=kahani تاریخ=tareekh آجکل=aajkal',
+    'کیمرہ=camera کیمرے=camera مائیک=mic ریکارڈ=record شوٹ=shoot پوڈکاسٹ=podcast انٹرویو=interview',
+    'ویڈیو=video ویڈیوز=videos ولاگ=vlog ولاگز=vlogs ویلاگ=vlog چینل=channel یوٹیوب=YouTube',
+    'لائک=like کمنٹ=comment کمنٹس=comments شیئر=share سبسکرائب=subscribe کلپ=clip فلم=film',
+    'اردو=Urdu رومن=Roman انگریزی=English زبان=zabaan آغاز=aaghaz شروع=shuru آخر=aakhir',
+    'اختتام=ikhtitaam اگلے=agle اگلی=agli اگلا=agla حصہ=hissa حصے=hisse',
+    'بیٹھے=baithe رستے=raste قیمت=qeemat دکان=dukaan دکانیں=dukaanein بند=band کھل=khul',
+    'فتح=fateh چلنے=chalne قدم=qadam دروازے=darwaze باغ=baagh کنارے=kinare',
+    'نکل=nikal نکلے=nikle لکڑی=lakri چولہے=choolhe بھاپ=bhaap دھواں=dhuaan',
+    'تیار=tayyar چھت=chhat نظارہ=nazara چراغ=chiraagh واپسی=wapsi قریب=qareeb',
+    'روشنیوں=roshniyon دور=door یاد=yaad یادگار=yaadgaar بھیڑ=bheer سیر=sair',
+    'رنگوں=rangon پتی=patti ڈھل=dhal بیچ=beech نوٹ=note',
+    'چمک=chamak دکھائی=dikhai آوازیں=awaazein ہلکی=halki ٹھنڈ=thand',
+    'باقی=baqi رکیں=rukein گلیاں=galiyan نہاری=nihari روایتی=riwayati خوشی=khushi',
+    'خواتین=khawateen حضرات=hazraat ورحمتہ=warahmat بالا=bala',
+    'آنکھ=aankh ہاتھ=haath آنکھیں=aankhein پاؤں=paon سر=sar چہرہ=chehra چہرے=chehre',
+    'لڑکا=larka لڑکی=larki مرد=mard عورت=aurat بچہ=bacha بچے=bachay بچوں=bachon',
+    'ماں=maa باپ=baap والد=walid والدہ=walida امی=ammi ابو=abbu بیٹا=beta بیٹی=beti',
+    'ضرور=zaroor ضرورتمند=zarooratmand ضرورت=zaroorat مدد=madad آسان=aasaan مشکل=mushkil',
+    'موبائل=mobile فون=phone سوشل=social میڈیا=media کمپیوٹر=computer انٹرنیٹ=internet',
+    'ایڈیٹنگ=editing ایڈیٹر=editor سبٹائٹل=subtitle الفاظ=alfaaz لفظ=lafz لائن=line متن=matn',
+    'تعلیم=taleem صحت=sehat ڈاکٹر=doctor سکول=school اسکول=school کالج=college یونیورسٹی=university',
+    'پڑھ=parh پڑھنے=parhne پڑھنا=parhna لکھ=likh لکھا=likha لکھنا=likhna لکھیں=likhein',
+    'سوچ=soch سوچا=socha سمجھ=samajh سچ=sach اچھائی=achhai چاہتی=chahti',
+    'دکانوں=dukanon بازاروں=bazaaron روڈ=road پارک=park لاکھوں=lakhon پوری=poori پورا=poora',
+    'سارے=saare ساری=saari دوسروں=doosron خوب=khoob بال=baal صحیح=sahi غلط=ghalat انداز=andaaz',
+    'طرح=tarah مثال=misaal درمیان=darmiyan انتظار=intezar فاصلے=faaslay',
+    'کبھی=kabhi خاصی=khaasi قدر=qadar ملنا=milna روز=roz سال=saal مہینے=maheenay',
+    'بغیر=baghair اسکے=iske دونوں=donon فری=free لوٹ=laut چھوٹے=chhotay',
+    'بتا=bata سنتے=sunte خوشحال=khushhaal خرچ=kharch خراب=kharab حوصلہ=hausla',
+    'اورنگزیب=Aurangzeb مغل=Mughal خان=Khan نور=Noor جہاں=Jahan علی=Ali احمد=Ahmed',
+    'مزید=mazeed آگے=aagay بیٹھ=baith فائنل=final اتنے=itne یہی=yahi کہنا=kehna کہتے=kehte',
+    'کہتا=kehta کہا=kaha تاکہ=taake شاید=shayad',
+  ];
+  for (const line of vocabulary)
+    for (const pair of line.split(' ')) {
+      const [key, value] = pair.split('=');
+      words.set(key, value);
+    }
+  const alphabet = {
+    ا: 'a',
+    آ: 'aa',
+    أ: 'a',
+    إ: 'i',
+    ٱ: 'a',
+    ب: 'b',
+    پ: 'p',
+    ت: 't',
+    ٹ: 't',
+    ث: 's',
+    ج: 'j',
+    چ: 'ch',
+    ح: 'h',
+    خ: 'kh',
+    د: 'd',
+    ڈ: 'd',
+    ذ: 'z',
+    ر: 'r',
+    ڑ: 'r',
+    ز: 'z',
+    ژ: 'zh',
+    س: 's',
+    ش: 'sh',
+    ص: 's',
+    ض: 'z',
+    ط: 't',
+    ظ: 'z',
+    ع: 'a',
+    غ: 'gh',
+    ف: 'f',
+    ق: 'q',
+    ک: 'k',
+    گ: 'g',
+    ل: 'l',
+    م: 'm',
+    ن: 'n',
+    ں: 'n',
+    و: 'o',
+    ؤ: 'o',
+    ہ: 'h',
+    ھ: 'h',
+    ۃ: 'h',
+    ة: 'h',
+    ء: "'",
+    ی: 'i',
+    ئ: 'i',
+    ے: 'e',
+    ۓ: 'e',
+    ۂ: 'h',
+    'َ': 'a',
+    'ِ': 'i',
+    'ُ': 'u',
+    'ْ': '',
+    'ّ': '',
+    'ٰ': 'a',
+    'ً': 'an',
+    'ٌ': 'un',
+    'ٍ': 'in',
+  };
+  const punctuation = { '؟': '?', '،': ',', '۔': '.', '؛': ';', '٪': '%' };
+  function keyOf(s) {
+    return s
+      .normalize('NFC')
+      .replace(/[\u0640\u200C\u200D]/g, '')
+      .replace(/[يى]/g, 'ی')
+      .replace(/ك/g, 'ک')
+      .replace(/ه/g, 'ہ');
+  }
+  function convert(s, glossary = new Map()) {
+    const uncertain = new Set();
+    // Preserve Latin text and convert both sets of Arabic digits.
+    const input = s
+      .replace(/[۰-۹٠-٩]/g, (ch) => String(ch.charCodeAt(0) & 15))
+      .replace(/[؟،۔؛٪]/g, (ch) => punctuation[ch]);
+    const chunks = input.split(/([ؠ-ؿـ-ٟٮ-ۓەۖ-ۜ۟-۪ۨ-ۯۺ-ۿ\u200C\u200D]+)/u);
+    let previous = '';
+    const result = chunks
+      .map((part, i) => {
+        if (i % 2 === 0) {
+          if (/[^\t ]/.test(part)) previous = '';
+          return part;
+        }
+        const normalized = keyOf(part);
+        const key = normalized.replace(/\p{M}/gu, '');
+        let word = glossary.get(key) || words.get(key);
+        if (
+          !glossary.has(key) &&
+          key === 'میں' &&
+          previous &&
+          ![
+            'اور',
+            'پھر',
+            'لیکن',
+            'آج',
+            'کہ',
+            'اب',
+            'کل',
+            'تو',
+            'جب',
+            'کیا',
+            'اگر',
+            'بھی',
+            'سے',
+          ].includes(previous)
+        )
+          word = 'mein';
+        if (
+          !glossary.has(key) &&
+          key === 'کیا' &&
+          ['نے', 'کام', 'ریکارڈ', 'شروع', 'ختم', 'پسند', 'شوٹ'].includes(previous)
+        )
+          word = 'kiya';
+        if (!word) {
+          if (key) uncertain.add(key);
+          word = [...normalized].map((ch) => alphabet[ch] ?? ch).join('');
+        }
+        previous = key;
+        return word;
+      })
+      .join('');
+    return { text: result, unknown: [...uncertain] };
+  }
+  return { convert, count: words.size };
+})();
+if (typeof module !== 'undefined') module.exports = Roman;
+
+/* All times are integer milliseconds. Ranges include the in point, exclude the out. */
+const Cut = (() => {
+  'use strict';
+  const pad = (n, width = 2) => String(n).padStart(width, '0');
+  const timeRE = /^(?:(\d{1,5}):)?(\d{1,2}):(\d{1,2})(?:[,.](\d{1,3}))?$/;
+  function parseTime(raw) {
+    const m = timeRE.exec(String(raw).trim());
+    if (!m || +m[2] > 59 || +m[3] > 59)
+      throw Error('Invalid time "' + raw + '". Use HH:MM:SS,mmm.');
+    return ((+(m[1] || 0) * 60 + +m[2]) * 60 + +m[3]) * 1000 + Number((m[4] || '').padEnd(3, '0'));
+  }
+  function clock(ms, style = 'long') {
+    if (!Number.isSafeInteger(ms) || ms < 0) throw Error('Invalid timestamp');
+    const sec = Math.floor(ms / 1000),
+      h = Math.floor(sec / 3600);
+    const base = pad(Math.floor(sec / 60) % 60) + ':' + pad(sec % 60);
+    if (style === 'yt') return (h ? pad(h) + ':' : '') + base;
+    return pad(h) + ':' + base + (style === 'srt' ? ',' : '.') + pad(ms % 1000, 3);
+  }
+  const clean = (s) =>
+    s
+      .replace(/<\/?(?:i|b|u|font|c|v|lang|ruby|rt)(?:[ .][^<>\n]*)?>/gi, '')
+      .split('\n')
+      .map((t) => t.replace(/[ \t\u00a0]+/g, ' ').trim())
+      .filter(Boolean)
+      .join('\n');
+  function parse(source) {
+    const lines = String(source)
+      .replace(/^\uFEFF/, '')
+      .replace(/\r\n?/g, '\n')
+      .split('\n');
+    const rows = [];
+    if (lines[0].startsWith('WEBVTT')) lines[0] = '';
+    let i = 0;
+    while (i < lines.length) {
+      if (!lines[i].trim()) {
+        i++;
+        continue;
+      }
+      if (lines[i + 1]?.includes('-->') && !lines[i].includes('-->')) i++;
+      const line = i + 1;
+      const match = lines[i].trim().match(/^([0-9:.,]+)\s*-->\s*([0-9:.,]+)(?:\s+.*)?$/);
+      if (!match)
+        throw Error(
+          'Line ' + line + ' needs a time range. Check the subtitle number and --> arrow.',
+        );
+      let start, end;
+      try {
+        start = parseTime(match[1]);
+        end = parseTime(match[2]);
+      } catch (e) {
+        throw Error('Line ' + line + ' · ' + e.message);
+      }
+      i++;
+      const text = [];
+      while (i < lines.length && lines[i].trim()) {
+        if (
+          lines[i].includes('-->') ||
+          (/^\d+$/.test(lines[i].trim()) && text.length && lines[i + 1]?.includes('-->'))
+        )
+          break;
+        text.push(lines[i++]);
+      }
+      if (!clean(text.join('\n')))
+        throw Error('Missing caption after line ' + line + '. Add words or remove that block.');
+      rows.push({ start, end, text: text.join('\n'), line });
+    }
+    if (!rows.length) throw Error('No captions found. Open or paste an SRT file.');
+    return rows;
+  }
+  function repair(rows, offset = 0) {
+    if (!Number.isSafeInteger(offset)) throw Error('Use a whole number of milliseconds.');
+    if (!rows.length) throw Error('No captions found.');
+    const log = [],
+      list = [];
+    const ordered = rows.map((r, i) => ({ ...r, order: i })).sort((a, b) => a.start - b.start);
+    if (ordered.some((r, i) => r.order !== i)) log.push('Sorted captions by start time.');
+    for (const row of ordered) {
+      if (!Number.isSafeInteger(row.start) || row.start < 0 || !Number.isSafeInteger(row.end))
+        throw Error('Invalid cue time.');
+      const text = clean(row.text);
+      if (!text) throw Error('Caption ' + (row.order + 1) + ' is empty.');
+      if (text !== row.text) log.push('Cleaned spacing or styling in cue ' + (row.order + 1) + '.');
+      const prev = list[list.length - 1];
+      if (prev && prev.start === row.start) {
+        if (!prev.text.split('\n').includes(text) && prev.text !== text) prev.text += '\n' + text;
+        prev.end = Math.max(prev.end, row.end);
+        log.push('Combined captions starting at ' + clock(row.start) + '.');
+      } else list.push({ start: row.start, end: row.end, text });
+    }
+    for (let i = 0; i < list.length; i++) {
+      const r = list[i],
+        next = list[i + 1];
+      if (r.end <= r.start) {
+        r.end = Math.min(r.start + 2000, next?.start ?? Infinity);
+        log.push('Rebuilt invalid duration in cue ' + (i + 1) + '.');
+      }
+      if (next && r.end > next.start) {
+        r.end = next.start;
+        log.push('Trimmed overlap in cue ' + (i + 1) + '.');
+      }
+      if (r.start + offset < 0)
+        throw Error(
+          'This shift puts the first caption before zero. Try ' + -list[0].start + ' ms or later.',
+        );
+      r.start += offset;
+      r.end += offset;
+    }
+    if (offset) log.push('Shifted all times by ' + offset + ' ms.');
+    return { rows: list, log };
+  }
+  function subtitle(rows, kind = 'srt', field = 'text') {
+    const vtt = kind === 'vtt';
+    return (
+      (vtt ? 'WEBVTT\n\n' : '') +
+      rows
+        .map((r, i) => {
+          const t = field === 'roman' ? r.roman : r.text;
+          if (!t?.trim()) throw Error('Cue ' + (i + 1) + ' has no text.');
+          return (
+            i +
+            1 +
+            '\n' +
+            clock(r.start, kind) +
+            ' --> ' +
+            clock(r.end, kind) +
+            '\n' +
+            t.trim().replace(/\n\s*\n/g, '\n') +
+            '\n'
+          );
+        })
+        .join('\n')
+    );
+  }
+  function titleFor(s) {
+    const line = s
+      .split('\n')[0]
+      .replace(/^(?:#{1,4}\s*|\[?(?:chapter|heading|باب)\s*\d*\s*[:.\-–]\s*)/i, '')
+      .replace(/^\[(.*)\]$/, '$1')
+      .trim();
+    return line.split(/\s+/).slice(0, 7).join(' ').slice(0, 100) || 'Intro';
+  }
+  function marked(s) {
+    const line = s.split('\n')[0].trim();
+    return (
+      /^(?:#{1,4}\s+|\[?(?:chapter|heading|باب)\s*\d*\s*[:.\-–])/i.test(line) ||
+      (/^[A-Z0-9][A-Z0-9 '&!?,:._-]+$/.test(line) && /[A-Z]{3}/.test(line) && line.length <= 55)
+    );
+  }
+  function suggest(rows) {
+    const headings = new Map([[0, titleFor(rows[0].text)]]);
+    rows.forEach((r, i) => {
+      if (marked(r.text)) headings.set(i, titleFor(r.text));
+    });
+    if (headings.size > 1 || marked(rows[0].text)) return headings;
+    const duration = rows[rows.length - 1].end;
+    const step = Math.max(10000, Math.min(90000, Math.floor(duration / 3)));
+    let last = 0;
+    for (let i = 1; i < rows.length; i++) {
+      const r = rows[i],
+        start = Math.floor(r.start / 1000) * 1000;
+      if (duration - start < 10000) break;
+      if (
+        start - last >= step ||
+        (r.start - rows[i - 1].end >= 2000 && start - last >= Math.max(10000, step * 0.55))
+      ) {
+        headings.set(i, titleFor(r.text));
+        last = start;
+      }
+    }
+    return headings;
+  }
+  function sections(rows, headings) {
+    return rows.flatMap((r, i) =>
+      i === 0 || headings.has(i)
+        ? [{ index: i, start: r.start, title: headings.get(i)?.trim() || titleFor(r.text) }]
+        : [],
+    );
+  }
+  function chapterList(rows, headings) {
+    const items = sections(rows, headings).map((h, i) => ({
+      ...h,
+      start: i ? Math.floor(h.start / 1000) * 1000 : 0,
+    }));
+    const warnings = [];
+    if (items.length < 3) warnings.push('Use at least 3 chapter headings.');
+    for (let i = 0; i < items.length; i++) {
+      const end = items[i + 1]?.start ?? rows[rows.length - 1].end;
+      if (end - items[i].start < 10000)
+        warnings.push('Chapter ' + (i + 1) + ' is under 10 seconds based on subtitle timings.');
+    }
+    return {
+      items,
+      warnings,
+      text:
+        items.map((h) => clock(h.start, 'yt') + ' ' + h.title.replace(/\s+/g, ' ')).join('\n') +
+        '\n',
+    };
+  }
+  // Keep each chapter separate. Split oversized chapters close to a sentence or a pause.
+  function clips(rows, headings, limitSec = 60) {
+    if (!Number.isInteger(limitSec) || limitSec < 1 || limitSec > 180)
+      throw Error('Clip length must be 1 to 180 seconds.');
+    const limit = limitSec * 1000,
+      parts = sections(rows, headings),
+      out = [];
+    parts.forEach((h, p) => {
+      const stop = parts[p + 1]?.index ?? rows.length;
+      let i = h.index,
+        start = rows[i].start,
+        n = 1;
+      while (i < stop) {
+        let j = i;
+        while (j < stop && rows[j].end <= start + limit) j++;
+        let end;
+        if (j === i) {
+          end = start + limit;
+        } else {
+          if (j < stop) {
+            for (let k = j - 1; k >= i && rows[k].end - start >= limit * 0.68; k--) {
+              if (rows[k + 1].start - rows[k].end >= 700 || /[!?؟۔.]\s*$/.test(rows[k].text)) {
+                j = k + 1;
+                break;
+              }
+            }
+          }
+          end = rows[j - 1].end;
+        }
+        out.push({
+          start,
+          end,
+          title: h.title + (n === 1 ? '' : ' · ' + n),
+          first: i,
+          last: Math.max(i, j - 1),
+        });
+        n++;
+        if (j === i) start = end;
+        else {
+          i = j;
+          if (i < stop) start = rows[i].start;
+        }
+      }
+    });
+    return out;
+  }
+  function slice(rows, clip) {
+    return rows
+      .slice(clip.first, clip.last + 1)
+      .map((r) => ({
+        ...r,
+        start: Math.max(0, r.start - clip.start),
+        end: Math.min(clip.end, r.end) - clip.start,
+      }));
+  }
+  function csv(cuts) {
+    const cell = (t) => '"' + (/^\s*[=+@\-]/.test(t) ? "'" : '') + t.replace(/"/g, '""') + '"';
+    return (
+      '\uFEFFNumber,Title,In,Out,Duration_ms\r\n' +
+      cuts
+        .map((r, i) =>
+          [i + 1, cell(r.title), clock(r.start), clock(r.end), r.end - r.start].join(','),
+        )
+        .join('\r\n') +
+      '\r\n'
+    );
+  }
+  const guide = (cuts) =>
+    subtitle(cuts.map((c, i) => ({ ...c, text: pad(i + 1) + ' · ' + c.title })));
+  return {
+    parseTime,
+    clock,
+    parse,
+    repair,
+    subtitle,
+    suggest,
+    sections,
+    chapterList,
+    clips,
+    slice,
+    csv,
+    guide,
+    titleFor,
+  };
+})();
+if (typeof module !== 'undefined') module.exports = Cut;
+
+// Shared project reader for the editor and the command line.
+const Project = ((Cut, Roman) => {
+  'use strict';
+  function prepare(row, manual) {
+    const conv = Roman.convert(row.text);
+    return {
+      ...row,
+      roman: manual || conv.text,
+      manual: !!manual,
+      unknown: manual ? [] : conv.unknown,
+    };
+  }
+  function decode(source, name) {
+    let data,
+      headings,
+      length = 60;
+    if (name.toLowerCase().endsWith('.json')) {
+      const obj = JSON.parse(source);
+      if (obj.format !== 'urducut-1' || !Array.isArray(obj.rows) || !obj.rows.length)
+        throw Error('Open a valid UrduCut project.');
+      let last = 0;
+      const restored = obj.rows.map((r, i) => {
+        if (
+          !Number.isSafeInteger(r.start) ||
+          r.start < last ||
+          !Number.isSafeInteger(r.end) ||
+          r.end <= r.start ||
+          r.end > 359999999999 ||
+          typeof r.text !== 'string' ||
+          !r.text.trim()
+        )
+          throw Error('Check project caption ' + (i + 1) + '.');
+        last = r.end;
+        return prepare(
+          { start: r.start, end: r.end, text: r.text },
+          typeof r.override === 'string' ? r.override.trim() : '',
+        );
+      });
+      headings = new Map(obj.headings);
+      for (const [i, title] of headings)
+        if (!Number.isInteger(i) || !restored[i] || typeof title !== 'string')
+          throw Error('Invalid chapter in this project.');
+      if (!headings.has(0)) headings.set(0, Cut.titleFor(restored[0].text));
+      if ([30, 45, 60, 90, 180].includes(obj.limit)) length = obj.limit;
+      data = { rows: restored, log: ['Restored saved captions and headings.'] };
+    } else {
+      data = Cut.repair(Cut.parse(source));
+      data.rows = data.rows.map((r) => prepare(r));
+      headings = Cut.suggest(data.rows);
+    }
+    return { ...data, heads: headings, limit: length };
+  }
+  function encode(rows, heads, limit) {
+    return JSON.stringify(
+      {
+        format: 'urducut-1',
+        limit,
+        headings: [...heads],
+        rows: rows.map((r) => ({
+          start: r.start,
+          end: r.end,
+          text: r.text,
+          override: r.manual ? r.roman : null,
+        })),
+      },
+      null,
+      2,
+    );
+  }
+  return { prepare, decode, encode };
+})(
+  typeof module === 'undefined' ? Cut : require('./core'),
+  typeof module === 'undefined' ? Roman : require('./roman'),
+);
+if (typeof module !== 'undefined') module.exports = Project;
+
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls = '', text = '') => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  };
+  const icon = (name) => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    const use = document.createElementNS(svg.namespaceURI, 'use');
+    use.setAttribute('href', '#' + name);
+    svg.append(use);
+    return svg;
+  };
+  const button = (label, fn, cls = '', symbol = '') => {
+    const b = el('button', cls, label);
+    if (symbol) b.prepend(icon(symbol));
+    b.onclick = fn;
+    return b;
+  };
+  function tool(label, symbol, fn, active = false) {
+    const b = button('', fn, 'small square ghost' + (active ? ' chosen' : ''), symbol);
+    b.title = label;
+    b.setAttribute('aria-label', label);
+    return b;
+  }
+  const plural = (n, s) => n + ' ' + s + (n === 1 ? '' : 's');
+  const idx = (i) => String(i + 1).padStart(2, '0');
+  const player = $('player'),
+    items = $('items'),
+    modal = $('dialog');
+  let rows = [],
+    log = [],
+    heads = new Map(),
+    cuts = [],
+    chapters = [],
+    filename = '',
+    demo = true,
+    dirty = false;
+  let view = 'captions',
+    flagOnly = false,
+    currentTime = 0,
+    active = -1,
+    movie = '',
+    playing = false,
+    playFrom = 0,
+    raf,
+    toastTimer;
+  let selectedNode = null,
+    clipStop = null;
+  const duration = () => rows[rows.length - 1].end;
+  const clipLength = () => Number($('cap').value);
+  const shortTime = (t) =>
+    Cut.clock(t, 'yt') + (t % 1000 ? '.' + String(t % 1000).padStart(3, '0') : '');
+  const span = (a, b) => shortTime(a) + ' – ' + shortTime(b);
+  const shownTime = (t) => Cut.clock(t, 'yt');
+  function toast(text) {
+    clearTimeout(toastTimer);
+    $('toast').textContent = text;
+    $('toast').hidden = false;
+    toastTimer = setTimeout(() => {
+      $('toast').hidden = true;
+    }, 3300);
+  }
+  function dialog(title, ...nodes) {
+    pause();
+    $('dialogTitle').textContent = title;
+    $('body').replaceChildren(...nodes);
+    $('actions').replaceChildren();
+    $('error').textContent = '';
+    if (!modal.open) modal.showModal();
+    modal.scrollTop = 0;
+  }
+  $('dismiss').onclick = () => modal.close();
+  function action(label, fn) {
+    $('actions').append(
+      button('Cancel', () => modal.close()),
+      button(
+        label,
+        () => {
+          try {
+            fn();
+            modal.close();
+          } catch (e) {
+            $('error').textContent = e.message;
+          }
+        },
+        'primary',
+      ),
+    );
+  }
+  function field(label, value, lines = 0) {
+    const node = el('label', '', label),
+      input = el(lines ? 'textarea' : 'input');
+    input.dir = 'auto';
+    input.value = value;
+    if (lines) input.rows = lines;
+    node.append(input);
+    return [node, input];
+  }
+  function report(e) {
+    dialog('Check the file', el('p', '', e.message || String(e)));
+  }
+  function load(source, name, sample = false) {
+    const data = Project.decode(source, name);
+    const headings = data.heads,
+      length = data.limit;
+    pause();
+    rows = data.rows;
+    heads = headings;
+    log = data.log;
+    $('cap').value = String(length);
+    filename =
+      name
+        .replace(/(?:\.urducut)?\.[^.]+$/i, '')
+        .replace(/[\\/:*?"<>|\x00-\x1F]/g, '_')
+        .slice(0, 100) || 'captions';
+    demo = sample;
+    dirty = false;
+    $('name').textContent = filename;
+    $('demo').hidden = !demo;
+    flagOnly = false;
+    $('search').value = '';
+    view = 'captions';
+    refresh(true);
+    jump(sample ? 6100 : rows[0].start);
+    items.scrollTop = 0;
+  }
+  function allowChange() {
+    return !dirty || confirm('Discard the current edits? Export a project first to keep them.');
+  }
+  function save(suffix, text, mime = 'text/plain') {
+    const url = URL.createObjectURL(new Blob([text], { type: mime + ';charset=utf-8' }));
+    const a = el('a');
+    a.href = url;
+    a.download = filename + suffix;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+  async function readSubtitle(file) {
+    if (!file || !allowChange()) return;
+    try {
+      if (file.size > 12 * 1024 * 1024) throw Error('Please use subtitle files up to 12 MB.');
+      const raw = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer());
+      load(raw, file.name);
+      toast('Opened ' + file.name);
+    } catch (e) {
+      report(
+        e instanceof TypeError
+          ? Error('Check your file. Save subtitles as UTF-8, then open again.')
+          : e,
+      );
+    }
+  }
+  $('import').onclick = () => $('subtitleFile').click();
+  $('subtitleFile').onchange = (e) => {
+    readSubtitle(e.target.files[0]);
+    e.target.value = '';
+  };
+  $('paste').onclick = () => {
+    if (!allowChange()) return;
+    const [label, f] = field('Paste SRT or simple WebVTT captions', '', 9);
+    f.placeholder = '1\n00:00:00,000 --> 00:00:03,500\nالسلام علیکم';
+    dialog('Paste subtitles', label);
+    action('Open captions', () => load(f.value, 'Pasted subtitles.srt'));
+    f.focus();
+  };
+  function removeMedia() {
+    pause();
+    player.removeAttribute('src');
+    player.load();
+    if (movie) URL.revokeObjectURL(movie);
+    movie = '';
+    player.hidden = true;
+    $('scene').hidden = false;
+    $('posterLabel').hidden = false;
+    $('mediaRemove').hidden = true;
+    $('videoLabel').textContent = 'Add video';
+  }
+  function openMedia(file) {
+    if (!file) return;
+    removeMedia();
+    movie = URL.createObjectURL(file);
+    player.src = movie;
+    player.hidden = false;
+    $('scene').hidden = true;
+    $('posterLabel').hidden = true;
+    $('mediaRemove').hidden = false;
+    $('videoLabel').textContent = 'Replace video';
+  }
+  $('mediaOpen').onclick = () => $('movie').click();
+  $('mediaRemove').onclick = removeMedia;
+  $('movie').onchange = (e) => {
+    openMedia(e.target.files[0]);
+    e.target.value = '';
+  };
+  player.onloadedmetadata = () => {
+    if (movie) {
+      player.currentTime = currentTime / 1000;
+      if (player.duration * 1000 < duration() - 200)
+        toast('The video ends before the last caption. Check timing.');
+    }
+  };
+  player.onerror = () => {
+    if (movie) {
+      removeMedia();
+      report(Error('Your browser could not play this file. Try an MP4 or WebM file.'));
+    }
+  };
+  player.onended = () => pause();
+  document.ondragover = (e) => e.preventDefault();
+  document.ondrop = (e) => {
+    e.preventDefault();
+    if (modal.open) return;
+    const file = e.dataTransfer.files[0];
+    if (!file) return;
+    if (/^(video|audio)\//.test(file.type)) openMedia(file);
+    else readSubtitle(file);
+  };
+  function cueAt(t) {
+    let a = 0,
+      b = rows.length;
+    while (a < b) {
+      const m = (a + b) >> 1;
+      if (rows[m].end <= t) a = m + 1;
+      else b = m;
+    }
+    return a < rows.length && rows[a].start <= t ? a : -1;
+  }
+  function paint(t, force = false) {
+    currentTime = Math.max(0, Math.min(duration(), Math.round(t)));
+    $('current').textContent = shownTime(currentTime) + ' / ' + shownTime(duration());
+    $('progress').style.width = (100 * currentTime) / duration() + '%';
+    $('seek').value = currentTime;
+    const i = cueAt(currentTime);
+    if (i === active && !force && view === 'captions') return;
+    active = i;
+    const r = rows[i],
+      language = $('language').value;
+    $('lineA').textContent = r ? (language === 'roman' ? r.roman : r.text) : '';
+    $('lineB').textContent = r && language === 'both' && r.roman !== r.text ? r.roman : '';
+    selectedNode?.classList.remove('active');
+    selectedNode = null;
+    if (view === 'captions') selectedNode = $('cue' + i);
+    else if (i !== -1) {
+      const list = view === 'shorts' ? cuts : chapters.items;
+      const j = list.findLastIndex((entry) => entry.start <= currentTime);
+      if (j >= 0 && (view === 'chapters' || currentTime < list[j].end))
+        selectedNode = $('entry' + j);
+    }
+    if (selectedNode) {
+      selectedNode.classList.add('active');
+      if (playing) {
+        const box = selectedNode.getBoundingClientRect(),
+          container = items.getBoundingClientRect();
+        if (box.top < container.top || box.bottom > container.bottom)
+          items.scrollTop += box.top - container.top - 25;
+      }
+    }
+  }
+  function jump(t) {
+    clipStop = null;
+    paint(t, true);
+    if (movie) player.currentTime = currentTime / 1000;
+    playFrom = performance.now() - currentTime;
+  }
+  function pause() {
+    playing = false;
+    clipStop = null;
+    cancelAnimationFrame(raf);
+    player.pause();
+    $('playBtn').replaceChildren(icon('play'));
+    $('playBtn').setAttribute('aria-label', 'Play');
+  }
+  function tick() {
+    if (!playing) return;
+    const t = movie ? Math.round(player.currentTime * 1000) : performance.now() - playFrom;
+    const max = clipStop ?? duration();
+    if (t >= max) {
+      pause();
+      paint(max);
+      return;
+    }
+    paint(t);
+    raf = requestAnimationFrame(tick);
+  }
+  function play(until = null) {
+    cancelAnimationFrame(raf);
+    if (currentTime >= duration()) jump(0);
+    clipStop = until;
+    playing = true;
+    playFrom = performance.now() - currentTime;
+    $('playBtn').replaceChildren(icon('pause'));
+    $('playBtn').setAttribute('aria-label', 'Pause');
+    if (movie)
+      player.play().catch((e) => {
+        if (e.name !== 'AbortError') {
+          pause();
+          toast('Could not play this media.');
+        }
+      });
+    tick();
+  }
+  $('playBtn').onclick = () => (playing ? pause() : play());
+  $('seek').oninput = (e) => jump(Number(e.target.value));
+  $('language').onchange = () => paint(currentTime, true);
+  function move(forward) {
+    pause();
+    const r = forward
+      ? rows.find((r) => r.start > currentTime)
+      : rows.findLast((r) => r.start < (rows[active]?.start ?? currentTime));
+    jump(r ? r.start : forward ? rows[rows.length - 1].start : 0);
+    if (selectedNode) selectedNode.scrollIntoView({ block: 'nearest' });
+  }
+  $('prev').onclick = () => move(false);
+  $('nextBtn').onclick = () => move(true);
+  document.addEventListener('keydown', (e) => {
+    if (
+      modal.open ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.altKey ||
+      e.target.matches('input,textarea,button,select')
+    )
+      return;
+    if (e.code === 'Space') {
+      e.preventDefault();
+      $('playBtn').click();
+    }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      move(e.key === 'ArrowRight');
+    }
+  });
+  $('shift').onclick = () => {
+    const [label, f] = field('Milliseconds to add. Use a minus sign to move earlier.', '0');
+    f.type = 'number';
+    f.step = '1';
+    dialog(
+      'Shift all captions',
+      label,
+      el('p', 'dim', 'For example, 500 moves all captions half a second later.'),
+    );
+    action('Apply shift', () => {
+      if (!f.value || !Number.isInteger(+f.value)) throw Error('Enter a whole number.');
+      const delta = +f.value;
+      if (rows[0].start + delta < 0 || duration() + delta > 359999999999)
+        throw Error('Keep all times between zero and 99,999 hours.');
+      if (!delta) return;
+      rows.forEach((r) => {
+        r.start += delta;
+        r.end += delta;
+      });
+      log.push('Shifted all times by ' + delta + ' ms.');
+      dirty = true;
+      refresh();
+      jump(currentTime + delta);
+    });
+  };
+  function edit(i) {
+    const r = rows[i],
+      pair = el('div', 'two');
+    const [inNode, inTime] = field('Start', Cut.clock(r.start)),
+      [outNode, outTime] = field('End', Cut.clock(r.end));
+    pair.append(inNode, outNode);
+    const [a, source] = field('Original caption', r.text, 2),
+      [b, roman] = field('Roman Urdu', r.roman, 2);
+    const info = el('p', 'dim');
+    const update = () => {
+      const result = Roman.convert(source.value);
+      if (!manual) roman.value = result.text;
+      info.textContent = result.unknown.length
+        ? 'Check spelling for ' + result.unknown.join(' · ')
+        : 'Check names and short vowels before export.';
+    };
+    let manual = r.manual;
+    source.oninput = update;
+    roman.oninput = () => {
+      manual = true;
+    };
+    update();
+    const regenerate = button(
+      'Regenerate Roman Urdu',
+      () => {
+        manual = false;
+        update();
+      },
+      'small',
+    );
+    const label = el('label', 'check'),
+      check = el('input');
+    check.type = 'checkbox';
+    check.checked = heads.has(i);
+    check.disabled = i === 0;
+    label.append(check, document.createTextNode('Start a chapter here'));
+    dialog('Edit caption ' + idx(i), pair, a, b, info, regenerate, label);
+    action('Save caption', () => {
+      const start = Cut.parseTime(inTime.value),
+        end = Cut.parseTime(outTime.value);
+      if (end <= start || start < (rows[i - 1]?.end ?? 0) || end > (rows[i + 1]?.start ?? Infinity))
+        throw Error('Choose a positive duration without overlapping adjacent captions.');
+      const clean = (s) => s.trim().replace(/\n\s*\n/g, '\n');
+      if (!source.value.trim() || !roman.value.trim()) throw Error('Both captions need text.');
+      if ([source.value, roman.value].some((s) => s.includes('-->')))
+        throw Error('Remove the timing arrow from caption text.');
+      rows[i] = Project.prepare({ text: clean(source.value), start, end }, clean(roman.value));
+      if (check.checked) {
+        if (!heads.has(i) || heads.get(i) === Cut.titleFor(r.text))
+          heads.set(i, Cut.titleFor(rows[i].text));
+      } else heads.delete(i);
+      log.push('Reviewed caption ' + (i + 1) + '.');
+      dirty = true;
+      refresh();
+      jump(start);
+    });
+  }
+  function showCaptions(frag) {
+    const q = $('search').value.trim().toLowerCase();
+    rows.forEach((r, i) => {
+      if (flagOnly && !r.unknown.length) return;
+      if (q && !(r.text + '\n' + r.roman).toLowerCase().includes(q)) return;
+      const item = el('div', 'item');
+      item.id = 'cue' + i;
+      const body = el('div', 'content'),
+        head = el('div', 'cueHead');
+      const seek = button(span(r.start, r.end), () => jump(r.start), 'time');
+      seek.title = Cut.clock(r.start) + ' – ' + Cut.clock(r.end);
+      head.append(seek);
+      if (r.unknown.length) head.append(el('span', 'question', 'Check'));
+      const source = el('div', 'source', r.text);
+      source.dir = /[\u0600-\u06ff]/.test(r.text) ? 'rtl' : 'auto';
+      body.append(head, source);
+      if (r.text !== r.roman) body.append(el('div', 'roman', r.roman));
+      const quick = el('div', 'quick');
+      const flag = tool(
+        i === 0 ? 'Opening chapter' : heads.has(i) ? 'Remove chapter' : 'Start chapter',
+        'flag',
+        () => {
+          if (heads.has(i)) heads.delete(i);
+          else heads.set(i, Cut.titleFor(r.text));
+          dirty = true;
+          refresh();
+          toast(heads.has(i) ? 'Chapter added' : 'Chapter removed');
+        },
+        heads.has(i),
+      );
+      flag.disabled = i === 0;
+      quick.append(
+        flag,
+        tool('Edit caption ' + (i + 1), 'pencil', () => edit(i)),
+      );
+      item.append(el('span', 'mono idx', idx(i)), body, quick);
+      frag.append(item);
+    });
+  }
+  function showChapters(frag) {
+    chapters.items.forEach((h, i) => {
+      const item = el('div', 'item');
+      item.id = 'entry' + i;
+      const content = el('div', 'content'),
+        ln = el('div', 'line'),
+        name = el('input');
+      name.value = h.title;
+      name.maxLength = 120;
+      name.dir = 'auto';
+      name.setAttribute('aria-label', 'Chapter ' + (i + 1));
+      name.oninput = () => {
+        heads.set(h.index, name.value.trim() || Cut.titleFor(rows[h.index].text));
+        dirty = true;
+        chapters = Cut.chapterList(rows, heads);
+        cuts = Cut.clips(rows, heads, clipLength());
+      };
+      name.onblur = () => {
+        name.value = heads.get(h.index);
+      };
+      ln.append(name);
+      if (i)
+        ln.append(
+          tool('Remove chapter', 'close', () => {
+            heads.delete(h.index);
+            dirty = true;
+            refresh();
+          }),
+        );
+      content.append(
+        button(shownTime(h.start), () => jump(rows[h.index].start), 'time'),
+        ln,
+      );
+      item.append(el('span', 'mono idx', idx(i)), content);
+      frag.append(item);
+    });
+  }
+  function showShorts(frag) {
+    cuts.forEach((c, i) => {
+      const item = el('div', 'item');
+      item.id = 'entry' + i;
+      const body = el('div', 'content');
+      const name = el('strong', '', c.title);
+      name.dir = 'auto';
+      const line = el('div', 'line');
+      line.append(name);
+      const tools = el('div', 'line');
+      tools.append(
+        button(
+          'Play',
+          () => {
+            pause();
+            jump(c.start);
+            play(c.end);
+          },
+          'small',
+          'play',
+        ),
+        button(
+          'SRT',
+          () => save('-clip-' + idx(i) + '.srt', Cut.subtitle(Cut.slice(rows, c))),
+          'small',
+          'down',
+        ),
+        button(
+          'Roman',
+          () =>
+            save(
+              '-clip-' + idx(i) + '-roman.srt',
+              Cut.subtitle(Cut.slice(rows, c), 'srt', 'roman'),
+            ),
+          'small',
+          'down',
+        ),
+      );
+      body.append(
+        button(Cut.clock(c.start) + ' – ' + Cut.clock(c.end), () => jump(c.start), 'time'),
+        line,
+        el('div', 'dim', ((c.end - c.start) / 1000).toFixed(2) + ' seconds'),
+        tools,
+      );
+      item.append(el('span', 'mono idx', idx(i)), body);
+      frag.append(item);
+    });
+  }
+  function render(reset = false) {
+    const scroll = reset ? 0 : items.scrollTop,
+      frag = document.createDocumentFragment();
+    $('filter').hidden = view !== 'captions';
+    $('shortTools').hidden = view !== 'shorts';
+    $('chapterTools').hidden = view !== 'chapters';
+    $('flagged').setAttribute('aria-pressed', String(flagOnly));
+    $('tabs')
+      .querySelectorAll('button')
+      .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+    $('notice').hidden = view !== 'chapters' || chapters.warnings.length === 0;
+    $('notice').textContent = chapters.warnings.slice(0, 3).join(' ');
+    if (view === 'captions') showCaptions(frag);
+    else if (view === 'chapters') showChapters(frag);
+    else showShorts(frag);
+    const n = frag.childElementCount;
+    if (!n)
+      frag.append(
+        el('p', 'empty', flagOnly ? 'No matching captions need review.' : 'No matching captions.'),
+      );
+    $('shown').textContent = plural(
+      n,
+      { captions: 'caption', chapters: 'chapter', shorts: 'clip' }[view],
+    );
+    $('hint').textContent = {
+      captions: 'Select a time to preview',
+      chapters: 'Titles are editable',
+      shorts: 'Each SRT starts at 00:00',
+    }[view];
+    items.replaceChildren(frag);
+    items.scrollTop = scroll;
+    paint(currentTime, true);
+  }
+  function refresh(reset = false) {
+    cuts = Cut.clips(rows, heads, clipLength());
+    chapters = Cut.chapterList(rows, heads);
+    $('count').textContent = plural(rows.length, 'caption');
+    $('total').textContent = shownTime(duration());
+    $('seek').max = duration();
+    $('fixed').textContent = log.length
+      ? plural(log.length, 'change') + ' recorded'
+      : 'Timing and spacing checked';
+    const n = rows.filter((r) => r.unknown.length > 0).length;
+    $('reviewCount').textContent = n ? plural(n, 'caption') + ' to review' : 'No unmatched words';
+    $('review').hidden = !n;
+    $('warningDot').className = n ? 'warn' : 'ok';
+    $('warningDot').replaceChildren(n ? document.createTextNode('!') : icon('check'));
+    const frag = document.createDocumentFragment();
+    for (const r of rows) {
+      const seg = el('span');
+      seg.style.left = (100 * r.start) / duration() + '%';
+      seg.style.width = (100 * (r.end - r.start)) / duration() + '%';
+      frag.append(seg);
+    }
+    $('segments').replaceChildren(frag);
+    render(reset);
+  }
+  $('review').onclick = () => {
+    view = 'captions';
+    flagOnly = true;
+    $('search').value = '';
+    render(true);
+  };
+  $('log').onclick = () => {
+    const list = el('ul');
+    for (const entry of log) list.append(el('li', '', entry));
+    dialog('Caption changes', log.length ? list : el('p', '', 'Nothing to repair.'));
+  };
+  $('search').oninput = () => render(true);
+  $('flagged').onclick = () => {
+    flagOnly = !flagOnly;
+    render(true);
+  };
+  $('tabs')
+    .querySelectorAll('button')
+    .forEach((b) => {
+      b.onclick = () => {
+        view = b.dataset.view;
+        render(true);
+      };
+    });
+  $('cap').onchange = () => {
+    dirty = true;
+    refresh(true);
+  };
+  $('copyChapters').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(chapters.text);
+      toast('Chapters copied');
+    } catch {
+      const [node, area] = field('Copy this list', chapters.text, 7);
+      dialog('YouTube chapters', node);
+      area.select();
+    }
+  };
+  $('cutsCSV').onclick = () => save('-cuts.csv', Cut.csv(cuts), 'text/csv');
+  $('export').onclick = () => {
+    const choices = [
+      ['Original · cleaned', 'SRT', '-clean.srt', () => Cut.subtitle(rows)],
+      ['Roman Urdu', 'SRT', '-roman.srt', () => Cut.subtitle(rows, 'srt', 'roman')],
+      ['Original · web captions', 'VTT', '-clean.vtt', () => Cut.subtitle(rows, 'vtt')],
+      ['YouTube chapters', 'TXT', '-chapters.txt', () => chapters.text],
+      ['Shorts cut list', 'CSV', '-cuts.csv', () => Cut.csv(cuts)],
+      ['Premiere clip labels', 'SRT', '-guide.srt', () => Cut.guide(cuts)],
+      [
+        'Save editable project',
+        'JSON',
+        '.urducut.json',
+        () => Project.encode(rows, heads, clipLength()),
+      ],
+    ];
+    const nodes = choices.map(([title, type, suffix, get]) => {
+      const btn = button(
+        title,
+        () => {
+          save(suffix, get());
+          if (type === 'JSON') dirty = false;
+          modal.close();
+          toast('Export prepared · ' + type);
+        },
+        'download',
+        'down',
+      );
+      btn.append(el('small', '', type));
+      return btn;
+    });
+    dialog(
+      'Export files',
+      el(
+        'p',
+        'dim',
+        'Import clean or Roman SRT into Premiere. The guide SRT adds one caption label per clip. Save JSON to reopen your edits without the video.',
+      ),
+      ...nodes,
+    );
+    if (rows.some((r) => r.unknown.length))
+      $('body').append(el('p', 'dim', 'Check highlighted Roman spellings before publishing.'));
+    if (chapters.warnings.length) $('body').append(el('p', 'dim', chapters.warnings[0]));
+  };
+  $('helpBtn').onclick = () => {
+    dialog(
+      'UrduCut · Quick guide',
+      el(
+        'p',
+        '',
+        'Open a UTF-8 SRT or paste timed text. Open a saved JSON project with the same button. Add a local video to compare captions with speech.',
+      ),
+      el(
+        'p',
+        '',
+        'Select a timestamp to seek. The pencil edits both captions and timing. Check unfamiliar names and words, then save. Roman Urdu is a spelling aid and needs review.',
+      ),
+      el(
+        'p',
+        '',
+        'Mark a caption with the flag to start a chapter. Edit its title under Chapters. Shorts follow these headings and split long sections at the selected limit.',
+      ),
+      el(
+        'p',
+        '',
+        'Export SRT for Premiere or download a clip’s SRT under Shorts. Save a project before reloading. Everything runs locally.',
+      ),
+      el(
+        'p',
+        '',
+        'Roman Urdu guide · Apni SRT kholen. Pencil se alfaaz theek karein. Flag se naya chapter banayein. Shorts mein har clip ki SRT alag save karein.',
+      ),
+      button(
+        'Load Lahore demo',
+        () => {
+          if (allowChange()) {
+            removeMedia();
+            load(DEMO, 'Lahore at dawn.srt', true);
+            modal.close();
+          }
+        },
+        'small',
+      ),
+    );
+  };
+  window.addEventListener('beforeunload', (e) => {
+    if (dirty) {
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+  load(DEMO, 'Lahore at dawn.srt', true);
+})();
+</script>
+</body></html>
